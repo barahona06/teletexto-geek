@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teletexto Geek — P100</title>
+<meta name="description" content="El teletexto ha vuelto: noticias en vivo de Tecnología Geek y EnMinutos en formato teletexto clásico. / Teletext is back: live news in the classic teletext format.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="tv-room">
+    <section class="tv" aria-label="Teletexto Geek">
+      <div class="screen" id="screen" role="document">
+        <div class="tt-header">
+          <span class="tt-page" id="tt-page">P100</span>
+          <span class="tt-brand">TELETEXTO GEEK</span>
+          <span class="tt-date" id="tt-date">-- --- --</span>
+          <span class="tt-clock" id="tt-clock">00:00:00</span>
+        </div>
+        <div class="tt-body" id="tt-body" aria-live="polite"></div>
+        <nav class="tt-fastext" id="tt-fastext" aria-label="Fastext"></nav>
+      </div>
+
+      <aside class="remote" aria-label="Mando a distancia / Remote control">
+        <div class="remote-brand">TELETEXTO<br>GEEK</div>
+        <div class="remote-display" id="remote-display">100</div>
+        <div class="remote-grid">
+          <button data-key="1">1</button>
+          <button data-key="2">2</button>
+          <button data-key="3">3</button>
+          <button data-key="4">4</button>
+          <button data-key="5">5</button>
+          <button data-key="6">6</button>
+          <button data-key="7">7</button>
+          <button data-key="8">8</button>
+          <button data-key="9">9</button>
+          <button data-key="clear" title="Borrar / Clear">C</button>
+          <button data-key="0">0</button>
+          <button data-key="index" title="Índice / Index">☰</button>
+        </div>
+        <div class="remote-nav">
+          <button data-key="prev" title="Página anterior / Previous page">P−</button>
+          <button data-key="next" title="Página siguiente / Next page">P+</button>
+        </div>
+        <div class="remote-fastext">
+          <button class="fx fx-red" data-fx="0" aria-label="Fastext rojo / red"></button>
+          <button class="fx fx-green" data-fx="1" aria-label="Fastext verde / green"></button>
+          <button class="fx fx-yellow" data-fx="2" aria-label="Fastext amarillo / yellow"></button>
+          <button class="fx fx-blue" data-fx="3" aria-label="Fastext azul / blue"></button>
+        </div>
+        <div class="remote-lang">
+          <button id="lang-es" class="lang-btn">ES</button>
+          <button id="lang-en" class="lang-btn">EN</button>
+        </div>
+        <p class="remote-hint" id="remote-hint"></p>
+      </aside>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

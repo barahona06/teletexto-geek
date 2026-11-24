@@ -1,0 +1,7 @@
+# IMPORTANT (Kiroween rules): /.kiro must stay committed and visible.
+# Never add /.kiro or any of its subfolders to this file.
+
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
