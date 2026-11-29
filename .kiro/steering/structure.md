@@ -21,8 +21,8 @@ teletexto-geek/
 Conventions:
 
 - Page numbers are part of the product language: 100 front page, 101
-  Tecnología, 102 Noticias, 103 article reader, 104 Deportes, 888 easter
-  egg. New sections take the next free number in their hundred block.
+  Tecnología, 102 Noticias, 103 article reader, 104 Deportes, 105 About, 888
+  easter egg. New sections take the next free number in their hundred block.
 - Interface strings live in the i18n dictionary in `app.js`; never
   hard-code user-facing text in the renderer.
 - Keep every file self-contained and commented in English; user-facing

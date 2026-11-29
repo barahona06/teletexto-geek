@@ -53,6 +53,7 @@
 
 - [ ] 11. Add a page 199 "About / how it was made with Kiro" page
   - Credits, category explanation and the story of the build
+  - Superseded: delivered as P105 — see `.kiro/specs/p105-about/`
   - _Requirements: 2.2_
 
 - [ ] 12. Improve the article reader
