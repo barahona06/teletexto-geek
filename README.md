@@ -25,6 +25,7 @@ remote control.*
 | **P102** | Noticias — feed en vivo de EnMinutos / News, live EnMinutos feed |
 | **P103** | Lector de artículos / Article reader |
 | **P104** | Deportes — feed de EnMinutos / Sports, live EnMinutos feed |
+| **P105** | Acerca de / About |
 | **P888** | 🥚 La página de los subtítulos… / The subtitles page… |
 
 Marca el número con el mando en pantalla o con tu teclado; las flechas

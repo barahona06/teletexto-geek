@@ -1,6 +1,6 @@
 /* Teletexto Geek — router, renderer, feed loader and remote control.
    Vanilla JS, no dependencies. Pages: 100 front page, 101 Tecnología,
-   102 Noticias, 103 article reader, 104 Deportes, 888 easter egg. */
+   102 Noticias, 103 article reader, 104 Deportes, 105 About, 888 easter egg. */
 
 "use strict";
 
@@ -20,11 +20,17 @@ const I18N = {
     readFull: "Leer la noticia completa en la web original »",
     backToSection: "Volver a la sección",
     notFound: "PÁGINA NO ENCONTRADA",
-    notFoundBody: "Esta página no existe en nuestro teletexto. Prueba con 100, 101, 102, 104 u 888…",
+    notFoundBody: "Esta página no existe en nuestro teletexto. Prueba con 100, 101, 102, 104, 105 u 888…",
     page: "Página",
     hint: "Marca el número de página con el mando o tu teclado. Flechas: página anterior/siguiente.",
     fastext: { index: "Índice", tecnologia: "Tecnología", noticias: "Noticias", deportes: "Deportes", back: "Volver" },
-    pages: { 100: "Portada e índice", 101: "Tecnología", 102: "Noticias", 104: "Deportes", 888: "Subtítulos (?)" },
+    pages: { 100: "Portada e índice", 101: "Tecnología", 102: "Noticias", 104: "Deportes", 105: "Acerca de", 888: "Subtítulos (?)" },
+    about: [
+      { colour: "bg-blue", heading: "QUÉ ES", body: "Teletexto Geek resucita el teletexto de la tele: una pantalla de 40 columnas con las noticias reales de Tecnología Geek y EnMinutos, en el formato de siempre." },
+      { colour: "bg-green", heading: "PARA QUIÉN ES", body: "Para quien creció marcando el 100 y para quien nunca lo vio. Para curiosos de la tecnología y lectores que prefieren los titulares sin ruido." },
+      { colour: "bg-magenta", heading: "HECHO CON KIRO", body: "Se construyó con Kiro de forma guiada por especificaciones: requisitos, diseño y tareas en .kiro/specs, reglas de estilo en steering y hooks que revisan la sintaxis y la rejilla al guardar. Sin build ni dependencias." },
+      { colour: "bg-red", heading: "CÓMO NAVEGAR", body: "Fastext: los botones rojo, verde, amarillo y azul de abajo llevan a la página que indican. Mando: marca tres dígitos (ej. 1-0-5) o usa P− y P+ para cambiar de página; ☰ vuelve a la 100. ES/EN cambia el idioma." },
+    ],
     eggTitle: "PÁGINA 888 — SUBTÍTULOS",
     eggBody: [
       "Si estás leyendo esto, el truco funcionó.",
@@ -54,11 +60,17 @@ const I18N = {
     readFull: "Read the full story on the original website »",
     backToSection: "Back to the section",
     notFound: "PAGE NOT FOUND",
-    notFoundBody: "This page does not exist on our teletext. Try 100, 101, 102, 104 or 888…",
+    notFoundBody: "This page does not exist on our teletext. Try 100, 101, 102, 104, 105 or 888…",
     page: "Page",
     hint: "Dial the page number with the remote or your keyboard. Arrows: previous/next page.",
     fastext: { index: "Index", tecnologia: "Technology", noticias: "News", deportes: "Sports", back: "Back" },
-    pages: { 100: "Front page & index", 101: "Technology", 102: "News", 104: "Sports", 888: "Subtitles (?)" },
+    pages: { 100: "Front page & index", 101: "Technology", 102: "News", 104: "Sports", 105: "About", 888: "Subtitles (?)" },
+    about: [
+      { colour: "bg-blue", heading: "WHAT IT IS", body: "Teletexto Geek brings TV teletext back to life: a 40-column screen with real news from Tecnología Geek and EnMinutos, in the classic format." },
+      { colour: "bg-green", heading: "WHO IT IS FOR", body: "For anyone who grew up dialling 100 and for those who never saw it. For tech-curious readers who like headlines without the noise." },
+      { colour: "bg-magenta", heading: "BUILT WITH KIRO", body: "Built with Kiro, spec-driven: requirements, design and tasks in .kiro/specs, style rules in steering, and hooks that check syntax and the grid on save. No build step, no dependencies." },
+      { colour: "bg-red", heading: "HOW TO NAVIGATE", body: "Fastext: the red, green, yellow and blue buttons below jump to the page they name. Remote: dial three digits (e.g. 1-0-5) or use P− and P+ to change page; ☰ returns to 100. ES/EN switches language." },
+    ],
     eggTitle: "PAGE 888 — SUBTITLES",
     eggBody: [
       "If you are reading this, the trick worked.",
@@ -78,7 +90,7 @@ const I18N = {
 
 /* ---------------- State ---------------- */
 
-const KNOWN_PAGES = [100, 101, 102, 103, 104, 888];
+const KNOWN_PAGES = [100, 101, 102, 103, 104, 105, 888];
 const SECTION_BY_PAGE = { 101: "tecnologia", 102: "noticias", 104: "deportes" };
 
 const state = {
@@ -199,7 +211,7 @@ function renderFrontPage() {
     html += `<span class="headline" data-article="tecnologia:0"><span class="num">►</span> ${esc(wrap40(tech.items[0].title))}</span>\n\n`;
   }
   html += banner(L.index, "bg-magenta");
-  for (const p of [100, 101, 102, 104, 888]) {
+  for (const p of [100, 101, 102, 104, 105, 888]) {
     html += `<span class="headline" data-goto="${p}"><span class="num">${p}</span>  ${esc(L.pages[p])}</span>\n`;
   }
   $("tt-body").innerHTML = html;
@@ -254,6 +266,16 @@ function renderArticle() {
   ]);
 }
 
+function renderAbout() {
+  let html = "";
+  t().about.forEach((sec, i) => {
+    html += banner(sec.heading, sec.colour);
+    html += esc(wrap40(sec.body)) + (i < t().about.length - 1 ? "\n\n" : "");
+  });
+  $("tt-body").innerHTML = html;
+  fastext(defaultFastext());
+}
+
 function render888() {
   const L = t();
   let html = banner(L.eggTitle, "bg-yellow");
@@ -275,6 +297,7 @@ function render() {
   if (state.page === 100) renderFrontPage();
   else if (SECTION_BY_PAGE[state.page]) renderSection(state.page);
   else if (state.page === 103) renderArticle();
+  else if (state.page === 105) renderAbout();
   else if (state.page === 888) render888();
   else renderNotFound(state.page);
   updateRemoteDisplay();
